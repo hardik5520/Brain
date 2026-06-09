@@ -1,0 +1,19 @@
+services:
+  # Postgres with pgvector extension pre-installed
+  # pgvector lets us store and search embeddings directly in Postgres
+  # — no separate vector DB needed for v0
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: brain
+      POSTGRES_PASSWORD: brain
+      POSTGRES_DB: company_brain
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # schema.sql runs automatically on first startup
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  postgres_data:

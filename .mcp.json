@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "company-brain": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "mcp_server.server"],
+      "cwd": "/Users/hardik/Documents/company-brain/backend",
+      "description": "Company Brain — knowledge base for AI agents"
+    }
+  }
+}
